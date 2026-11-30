@@ -473,3 +473,4 @@ a:hover .ph img,.ph:hover img{transform:scale(1.04)}
 .toc-side .btn,.aside-cta .btn{justify-content:space-between}
 .mnav .btn{padding:.42rem .42rem .42rem 1.35rem}
 .footer a.btn,.footer a.btn:hover{color:var(--c-fg)}
+.vid--hero video{object-position:78% 50%}
