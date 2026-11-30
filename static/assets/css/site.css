@@ -448,3 +448,12 @@ a:hover .ph img,.ph:hover img{transform:scale(1.04)}
 .btn{height:auto;min-height:3rem;padding-top:.5rem;padding-bottom:.5rem;white-space:normal;text-align:left;line-height:1.25;max-width:100%}
 .btn::after{flex:none}
 .nav>a.btn{white-space:nowrap}
+
+/* Prise de rendez-vous */
+.rdv__head{text-align:center;max-width:760px;margin:0 auto 2.4rem}
+.rdv__head h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.035em;margin:1.2rem 0 1rem}
+.rdv__head .lead{margin:0 auto}
+.rdv__frame{background:#f1f2f5;border:1px solid rgba(10,15,28,.08);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(10,15,28,.35)}
+.rdv__frame iframe{display:block;width:100%;height:620px;border:0}
+.rdv__alt{text-align:center;margin-top:1.2rem;color:var(--muted,#5b6170)}
+@media (max-width:760px){.rdv__frame{border-radius:20px}.rdv__frame iframe{height:1180px}}

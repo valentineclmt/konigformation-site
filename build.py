@@ -60,7 +60,7 @@ def mega(path):
         cols.append(f'<div class="mega__col"><h4>{DOMAINS[dom]}</h4>{links}</div>')
     return (f'<div class="mega" data-mega><div class="wrap"><div><span class="label label--brass">Catalogue 2026</span>'
             f'<h3>Toutes nos formations sont <em>certifiantes</em></h3><p class="muted small">Éligibles CPF, finançables par OPCO, FAF ou France Travail. 100 % à distance.</p>'
-            f'<a class="link-arrow small" href="{S.RDV}">Formation sur mesure : parlons-en</a></div>{"".join(cols)}</div></div>')
+            f'<a class="link-arrow small" href="{L(path,"rendez-vous/")}">Formation sur mesure : parlons-en</a></div>{"".join(cols)}</div></div>')
 
 def header(path):
     m = "".join(f'<a href="{L(path,f["slug"]+"/")}">{E(f["short"])}</a>' for f in FORMATIONS)
@@ -71,24 +71,24 @@ def header(path):
 <a href="{L(path,"programmes/")}">Programmes</a>
 <a href="{L(path,"")}#financement">Financement</a>
 <a href="{L(path,"blog/")}">Blog</a>
-<a class="btn" href="{S.RDV}">Prendre rendez-vous</a></nav>
+<a class="btn" href="{L(path,"rendez-vous/")}">Prendre rendez-vous</a></nav>
 <button class="burger" type="button" data-burger aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
 </div>{mega(path)}</header>
 <nav class="mnav" data-mnav aria-label="Menu mobile"><h4>Formations</h4>{m}
 <h4>Le centre</h4><a href="{L(path,"formation-intelligence-artificielle/")}">Intelligence artificielle</a><a href="{L(path,"formation-pack-office-2/")}">Pack Office</a><a href="{L(path,"programmes/")}">Programmes</a><a href="{L(path,"")}#financement">Financement</a><a href="{L(path,"blog/")}">Blog</a>
-<a class="btn" href="{S.RDV}">Prendre rendez-vous</a></nav>'''
+<a class="btn" href="{L(path,"rendez-vous/")}">Prendre rendez-vous</a></nav>'''
 
 def footer(path):
     fl = "".join(f'<li><a href="{L(path,f["slug"]+"/")}">{E(f["menu"])}</a></li>' for f in FORMATIONS)
     return f'''<footer class="footer"><div class="wrap">
 <div class="footer__call"><div><span class="footer__call-k">Une question sur une formation ou son financement ?</span>
 <a class="footer__tel" href="tel:{S.PHONE_INTL}">{S.PHONE}</a><span class="footer__call-s">Ou par e-mail : <a href="mailto:{S.EMAIL}">{S.EMAIL}</a></span></div>
-<div class="btns"><a class="btn btn--lime" href="tel:{S.PHONE_INTL}">Appeler maintenant</a><a class="btn btn--line" href="{S.RDV}">Prendre rendez-vous</a></div></div>
+<div class="btns"><a class="btn btn--lime" href="tel:{S.PHONE_INTL}">Appeler maintenant</a><a class="btn btn--line" href="{L(path,"rendez-vous/")}">Prendre rendez-vous</a></div></div>
 <div class="footer__top">
 <div>{brand(path, "light")}<p style="margin-top:1.4rem;max-width:34ch">Organisme de formation certifié Qualiopi. Formations certifiantes en intelligence artificielle et Pack Office, 100 % à distance.</p>
 <a class="fn" href="{S.LINKS["francenum"]}" rel="noopener"><img src="{L(path,"assets/img/logo-Activateur.jpg")}" alt="Activateur France Num" width="120" height="44" loading="lazy"></a></div>
 <div><h4>Formations</h4><ul>{fl}</ul></div>
-<div><h4>Le centre</h4><ul><li><a href="{L(path,"formation-intelligence-artificielle/")}">Univers IA</a></li><li><a href="{L(path,"formation-pack-office-2/")}">Univers Pack Office</a></li><li><a href="{L(path,"programmes/")}">Programmes</a></li><li><a href="{L(path,"blog/")}">Blog</a></li><li><a href="{S.LINKS["sante"]}" rel="noopener">Formations Santé ↗</a></li><li><a href="{S.RDV}">Prendre rendez-vous</a></li></ul></div>
+<div><h4>Le centre</h4><ul><li><a href="{L(path,"formation-intelligence-artificielle/")}">Univers IA</a></li><li><a href="{L(path,"formation-pack-office-2/")}">Univers Pack Office</a></li><li><a href="{L(path,"programmes/")}">Programmes</a></li><li><a href="{L(path,"blog/")}">Blog</a></li><li><a href="{S.LINKS["sante"]}" rel="noopener">Formations Santé ↗</a></li><li><a href="{L(path,"rendez-vous/")}">Prendre rendez-vous</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:{S.PHONE_INTL}">{S.PHONE}</a></li><li><a href="mailto:{S.EMAIL}">{S.EMAIL}</a></li><li>125 bd du Général Koenig<br>92200 Neuilly-sur-Seine</li>
 <li style="margin-top:.6rem"><a href="{S.LINKS["instagram"]}" rel="noopener">Instagram</a> · <a href="{S.LINKS["facebook"]}" rel="noopener">Facebook</a></li></ul></div>
 </div>
@@ -164,7 +164,7 @@ def financement(path, mention=True):
 <div class="shead rv"><div><span class="label">Financement</span><h2>Comment financer <em>ma formation</em> ?</h2></div>
 <p>Financer votre formation n’a jamais été aussi simple ! Voici les principales options à votre disposition. Nos conseillers vous accompagnent dans vos démarches.</p></div>
 <div class="fund rv">{cols}</div>{note}
-<div class="btns" style="margin-top:2.4rem"><a class="btn" href="{S.RDV}">Étudier mon financement avec un conseiller</a></div>
+<div class="btns" style="margin-top:2.4rem"><a class="btn" href="{L(path,"rendez-vous/")}">Étudier mon financement avec un conseiller</a></div>
 </div></section>'''
 
 def avis(title="Ce que disent <em>nos apprenants</em>", intro=None, n=10):
@@ -178,7 +178,7 @@ def contact_band(path, title="Contactez-nous pour démarrer votre formation éli
     return f'''<section class="section section--flush" id="contact"><div class="wrap"><div class="cta rv">
 <span class="eyb">Contact</span><h2>{title}</h2>
 <p>Besoin d’aide pour choisir votre formation ? Notre équipe vous accompagne dans le choix de la formation idéale et dans vos démarches de financement (CPF, OPCO, FAF, France Travail).</p>
-<div class="btns btns--c"><a class="btn btn--light" href="{S.RDV}">Prendre rendez-vous</a><a class="btn btn--line" href="tel:{S.PHONE_INTL}">{S.PHONE}</a></div>
+<div class="btns btns--c"><a class="btn btn--light" href="{L(path,"rendez-vous/")}">Prendre rendez-vous</a><a class="btn btn--line" href="tel:{S.PHONE_INTL}">{S.PHONE}</a></div>
 <a class="cta__mail" href="mailto:{S.EMAIL}">{S.EMAIL}</a></div></div></section>'''
 
 def qualiopi_band(path, programme=None, programme_label="Recevez le programme complet"):
@@ -227,7 +227,7 @@ def build_home(posts):
         big = '<div class="t__big">IA</div>' if kind == "dark" else ""
         tiles.append(f'''<a class="t t--{kind} {sp} rv" href="{L(path,f["slug"]+"/")}">{img}<span class="t__tag">{f["code"]} · {E(dur(f))}</span>{big}
 <div class="t__body"><h3>{E(f["short"])}</h3><p>{E(strip(f["display_title"]))}</p></div><span class="t__go" aria-hidden="true"></span></a>''')
-    tiles.append(f'''<a class="t t--blue c-g rv" href="{S.RDV}"><span class="t__tag">Sur devis</span>
+    tiles.append(f'''<a class="t t--blue c-g rv" href="{L(path,"rendez-vous/")}"><span class="t__tag">Sur devis</span>
 <div class="t__body"><h3>Formation sur mesure</h3><p>Un programme adapté à vos besoins, en individuel ou en collectif : contenu, durée, objectifs.</p></div><span class="t__go" aria-hidden="true"></span></a>''')
     logos = (f'<img src="{L(path,"assets/img/Logo-Qualiopi-300dpi-Avec-Marianne-1.jpg")}" alt="Qualiopi">'
              f'<span>Mon Compte Formation</span><img src="{L(path,"assets/img/logo-france-travail-removebg-preview.webp")}" alt="France Travail">'
@@ -239,7 +239,7 @@ def build_home(posts):
 <section class="hero"><div class="wrap">
 <span class="pill"><b>Qualiopi</b> Organisme certifié · formations éligibles CPF</span>
 <h1>Développez vos compétences à votre rythme, où que vous soyez, avec nos formations en ligne <span class="grad">éligibles CPF</span></h1>
-<div class="btns btns--c"><a class="btn" href="{S.RDV}">Contacter un conseiller</a><a class="btn btn--ghost btn--dl" href="#formations">Voir les formations</a></div>
+<div class="btns btns--c"><a class="btn" href="{L(path,"rendez-vous/")}">Contacter un conseiller</a><a class="btn btn--ghost btn--dl" href="#formations">Voir les formations</a></div>
 <a class="hero__sante" href="{S.LINKS["sante"]}" rel="noopener">Découvrez aussi nos formations Santé ↗</a>
 <div class="stage">{video(path,"formateur","Formateur animant un atelier avec deux apprenants devant un tableau","vid--hero")}
 <div class="float f1"><img src="{L(path,"assets/img/Logo-Qualiopi-300dpi-Avec-Marianne-1.jpg")}" alt="" width="80" height="40"><div><b>Certifié</b><small>Qualiopi</small></div></div>
@@ -305,14 +305,14 @@ def build_formation(f, i):
 <h1>{f["display_title"]}</h1>
 <p class="official"><b>Intitulé :</b> {E(f["title"])}</p>
 {"".join(f'<p class="lead">{x}</p>' for x in f["lead"])}
-<div class="btns" style="margin-top:2rem"><a class="btn" href="{S.RDV}">{E(f["hero_cta"])}</a><a class="btn btn--ghost {"btn--ext" if prog_ext else "btn--dl"}" href="{prog_href}" {"rel=noopener" if prog_ext else ""}>Programme</a></div>
+<div class="btns" style="margin-top:2rem"><a class="btn" href="{L(path,"rendez-vous/")}">{E(f["hero_cta"])}</a><a class="btn btn--ghost {"btn--ext" if prog_ext else "btn--dl"}" href="{prog_href}" {"rel=noopener" if prog_ext else ""}>Programme</a></div>
 <p class="cpfnote">{S.CPF_MENTION}</p></div>
 <aside class="fiche"><h2>Fiche technique</h2><dl>{facts}</dl>{note}
 <div class="fiche__logos"><a href="{f["cpf"]}" rel="noopener" title="Voir sur Mon Compte Formation"><img src="{L(path,"assets/img/Logo-officiel-cpf-1.png")}" alt="Mon Compte Formation" width="90" height="44"></a><img src="{L(path,"assets/img/logo-france-travail-removebg-preview.webp")}" alt="France Travail" width="90" height="44"><a href="{L(path,S.LINKS["qualiopi_pdf"])}"><img src="{L(path,"assets/img/Logo-Qualiopi-300dpi-Avec-Marianne-1.jpg")}" alt="Qualiopi" width="100" height="44"></a></div></aside>
 </div></section>
 <div class="wrap">{photo(path, f["slug"], "ph--wide", eager=False)}</div>
 <div class="wrap doc">
-<aside class="toc-side"><span class="label">Sur cette page</span><ol>{side}</ol><a class="btn" href="{S.RDV}">Parler à un conseiller</a></aside>
+<aside class="toc-side"><span class="label">Sur cette page</span><ol>{side}</ol><a class="btn" href="{L(path,"rendez-vous/")}">Parler à un conseiller</a></aside>
 <div>
 <section class="block" id="presentation"><h2><span class="num">01</span>{f["intro_title"]}</h2><div class="prose">{blocks(f["intro"])}</div></section>
 <section class="block" id="programme"><h2><span class="num">02</span>Programme de formation</h2>
@@ -325,7 +325,7 @@ def build_formation(f, i):
 <a class="btn btn--light btn--ext" href="{f["certif_link"]}" rel="noopener" style="margin-top:.8rem">Fiche France Compétences</a></div></section>
 <section class="block" id="avantages"><h2><span class="num">05</span>Les avantages de cette formation</h2><div class="feats">{feats}</div></section>
 <section class="block" id="debouches"><h2><span class="num">06</span>{f["debouches_title"]}</h2><div class="prose">{blocks(f["debouches"])}</div>
-<div class="btns" style="margin-top:1.6rem"><a class="btn" href="{S.RDV}">Contacter un conseiller</a></div></section>
+<div class="btns" style="margin-top:1.6rem"><a class="btn" href="{L(path,"rendez-vous/")}">Contacter un conseiller</a></div></section>
 </div></div>
 {financement(path, mention=False)}
 {avis()}
@@ -349,7 +349,7 @@ def build_hub(h):
 <div class="wrap crumbs"><a href="{L(path,"")}">Accueil</a><span>/</span>{DOMAINS[h["domain"]]}</div>
 <section class="phero"><div class="wrap"><span class="label label--brass">{DOMAINS[h["domain"]]} · {len(h["items"])} formations certifiantes</span>
 <h1 style="max-width:18ch">{h["display_title"]}</h1><p class="lead">{h["lead"]}</p>
-<div class="btns" style="margin-top:2rem"><a class="btn" href="{S.RDV}">Boostez votre carrière avec une certification</a><a class="btn btn--ghost" href="#parcours">Voir les parcours</a></div></div></section>
+<div class="btns" style="margin-top:2rem"><a class="btn" href="{L(path,"rendez-vous/")}">Boostez votre carrière avec une certification</a><a class="btn btn--ghost" href="#parcours">Voir les parcours</a></div></div></section>
 <div class="wrap">{photo(path, "ia" if h["domain"]=="ia" else "office", "ph--wide")}</div>
 <section class="section" id="parcours"><div class="wrap">
 <div class="shead rv"><div><span class="label">Pourquoi se former</span><h2>{h["why_title"]}</h2></div><p>{h["why"]}</p></div>
@@ -358,7 +358,7 @@ def build_hub(h):
 <div class="rv"><span class="label">Certification</span><h2 style="margin-top:1.2rem">Une certification <em>reconnue</em> par France Compétences</h2><p class="lead">{h["certif"]}</p>
 <p class="muted">{h["avantages_intro"]}</p><div class="feats" style="margin-top:1.6rem">{feats}</div></div>
 <div class="rv"><span class="label">Débouchés</span><h2 style="margin-top:1.2rem">Quels débouchés <em>après la formation</em> ?</h2><div class="prose">{blocks(h["debouches"])}</div>
-<div class="btns" style="margin-top:1.4rem"><a class="btn" href="{S.RDV}">Contacter un conseiller</a></div></div>
+<div class="btns" style="margin-top:1.4rem"><a class="btn" href="{L(path,"rendez-vous/")}">Contacter un conseiller</a></div></div>
 </div></section>
 {financement(path, mention=False)}
 {avis()}
@@ -401,7 +401,7 @@ def build_post(p, posts):
 <h1>{E(p["title"])}</h1></div></header>
 <div class="wrap"><img class="acover" src="{L(path,p["cover"])}" alt="" width="1200" height="630"></div>
 <div class="wrap alayout"><article class="article">{content}</article>
-<aside><div class="aside-cta"><span class="label">Se former</span><h2>Passez de la lecture <em>à la pratique</em></h2><p>Formations certifiantes, éligibles CPF, 100 % à distance. Un conseiller vous répond et étudie votre financement.</p><a class="btn btn--light" href="{S.RDV}">Prendre rendez-vous</a><p class="small" style="margin:1rem 0 0"><a href="{L(path,"")}#formations">Voir les formations</a></p></div></aside></div>
+<aside><div class="aside-cta"><span class="label">Se former</span><h2>Passez de la lecture <em>à la pratique</em></h2><p>Formations certifiantes, éligibles CPF, 100 % à distance. Un conseiller vous répond et étudie votre financement.</p><a class="btn btn--light" href="{L(path,"rendez-vous/")}">Prendre rendez-vous</a><p class="small" style="margin:1rem 0 0"><a href="{L(path,"")}#formations">Voir les formations</a></p></div></aside></div>
 {f'<section class="section section--card"><div class="wrap"><div class="shead"><div><span class="label">À lire ensuite</span><h2>Dans la même <em>catégorie</em></h2></div></div><div class="posts">{rel}</div></div></section>' if rel else ""}'''
     ld = [{"@context":"https://schema.org","@type":"BlogPosting","headline":p["title"],"description":p["description"],"datePublished":p["date"],
            "image":S.SITE_URL+"/"+p["cover"],"author":{"@type":"Organization","name":"Konig Formation"},"publisher":{"@type":"Organization","name":"Konig Formation"},
@@ -449,12 +449,12 @@ def build_landing():
 <ul><li>Stratégie d’implémentation de l’IA générative</li><li>Création de contenus rédactionnels et visuels (ChatGPT, Copilot, Firefly…)</li><li>Confidentialité et sécurité des données (RGPD)</li><li>Contenus inclusifs et accessibles</li><li>Conformité éthique et IA Act</li></ul></div>
 <div class="lp-form"><span class="label label--brass">Vérifiez votre éligibilité</span><h2>Un conseiller vous rappelle et étudie votre <em>financement</em></h2>
 <p class="muted">Réservez un créneau de 45 minutes en visio : nous vérifions ensemble vos droits CPF et la prise en charge possible.</p>
-<div class="btns" style="flex-direction:column;align-items:stretch"><a class="btn" href="{S.RDV}" style="justify-content:space-between">Je vérifie mon éligibilité</a><a class="btn btn--ghost" href="tel:{S.PHONE_INTL}" style="justify-content:space-between">Appeler le {S.PHONE}</a></div></div>
+<div class="btns" style="flex-direction:column;align-items:stretch"><a class="btn" href="{L(path,"rendez-vous/")}" style="justify-content:space-between">Je vérifie mon éligibilité</a><a class="btn btn--ghost" href="tel:{S.PHONE_INTL}" style="justify-content:space-between">Appeler le {S.PHONE}</a></div></div>
 </div></section>
 <section class="section"><div class="wrap split">
 <div class="rv"><span class="label">Certification</span><h2 style="margin-top:1.2rem">Obtenez une certification officielle <em>reconnue par l’État</em></h2>{photo(path,"groupe","ph--side")}</div>
 <div class="rv"><p class="lead">À l’issue de la formation, vous passez la certification « Création de contenus rédactionnels et visuels par l’usage responsable de l’intelligence artificielle générative », enregistrée au Répertoire Spécifique de France Compétences sous le numéro RS6776.</p>
-<div class="btns"><a class="btn" href="{S.RDV}">Je profite de la formation prise en charge</a><a class="link-arrow" href="{L(path,"formation-ia/")}">Programme détaillé</a></div></div></div></section>
+<div class="btns"><a class="btn" href="{L(path,"rendez-vous/")}">Je profite de la formation prise en charge</a><a class="link-arrow" href="{L(path,"formation-ia/")}">Programme détaillé</a></div></div></div></section>
 <section class="section section--paper2"><div class="wrap">
 <div class="shead rv"><div><span class="label">Pourquoi suivre la formation ?</span><h2>Une compétence devenue <em>indispensable</em></h2></div>
 <p>L’intelligence artificielle n’est plus une simple tendance passagère. Elle transforme en profondeur les méthodes de travail dans tous les secteurs, en particulier dans les métiers du tertiaire. Savoir utiliser les outils d’IA générative n’est plus un atout, c’est devenu une compétence indispensable pour rester compétitif, gagner en efficacité et répondre aux nouvelles exigences des employeurs.</p></div>
@@ -468,7 +468,7 @@ def build_landing():
 <div class="rv tools"><span>ChatGPT</span><span>Google Gemini</span><span>Microsoft Copilot</span><span>Adobe Firefly</span><span>Midjourney</span></div></div></section>
 {avis("Ils ont franchi le pas, <em>ils témoignent</em>", "Gain de temps, nouvelles opportunités professionnelles, montée en compétences… leurs témoignages parlent d’eux-mêmes.")}
 <section class="section section--navy"><div class="wrap cta"><div><h2>Prêt à maîtriser l’<em>IA générative</em> ?</h2></div>
-<div class="cta__side"><p>Inscrivez-vous dès maintenant à notre formation certifiante et apprenez à créer des contenus puissants avec ChatGPT, Copilot, Firefly et bien plus. Formation accessible sous 15 jours, compatible handicap.</p><a class="btn btn--light" href="{S.RDV}">Je vérifie mon éligibilité</a></div></div></section>'''
+<div class="cta__side"><p>Inscrivez-vous dès maintenant à notre formation certifiante et apprenez à créer des contenus puissants avec ChatGPT, Copilot, Firefly et bien plus. Formation accessible sous 15 jours, compatible handicap.</p><a class="btn btn--light" href="{L(path,"rendez-vous/")}">Je vérifie mon éligibilité</a></div></div></section>'''
     page(path, "Formation IA générative certifiante RS6776 prise en charge | Konig Formation",
          "Maîtrisez l’IA générative (ChatGPT, Copilot, Firefly) avec une formation certifiante RS6776 à distance, finançable CPF, France Travail ou OPCO.",
          body, chrome="landing")
@@ -516,6 +516,17 @@ def build_legal():
 <div class="btns"><a class="btn" href="/">Retour à l’accueil</a><a class="btn btn--ghost" href="/blog/">Le blog</a></div></div></section>'''
     page("404.html", "Page introuvable | Konig Formation", "Page introuvable.", nf, robots="noindex")
 
+def build_rdv():
+    path = "rendez-vous/"
+    body = f'''<section class="section rdv"><div class="wrap">
+<div class="rdv__head"><span class="pill"><b>Gratuit</b> Sans engagement · 100 % à distance</span>
+<h1>Prendre <span class="grad">rendez-vous</span></h1>
+<p class="lead">Choisissez un créneau : un conseiller étudie votre projet de formation et votre financement (CPF, OPCO, France Travail).</p></div>
+<div class="rdv__frame"><iframe src="{S.RDV}" title="Calendrier de prise de rendez-vous Konig Formation" loading="lazy" allow="clipboard-write"></iframe></div>
+<p class="small rdv__alt">Le calendrier ne s’affiche pas ? <a href="{S.RDV}" rel="noopener" target="_blank">Ouvrir le calendrier dans un nouvel onglet</a> ou appelez le <a href="tel:{S.PHONE_INTL}">{S.PHONE}</a>.</p>
+</div></section>'''
+    page(path, "Prendre rendez-vous | Konig Formation", "Réservez un rendez-vous gratuit avec un conseiller Konig Formation pour étudier votre formation et son financement CPF.", body)
+
 def redirect(path, target):
     dest = os.path.join(OUT, path, "index.html"); os.makedirs(os.path.dirname(dest), exist_ok=True)
     url = S.SITE_URL + "/" + target
@@ -536,7 +547,7 @@ def main():
     for h in HUBS: build_hub(h)
     build_blog(posts)
     for p in posts: build_post(p, posts)
-    build_programmes(); build_landing(); build_legal()
+    build_programmes(); build_landing(); build_legal(); build_rdv()
     redirect("formations-en-ligne-certifiees-cpf/", "")
     redirect("formation-marketing-digital-en-ligne/", "")
     if CUSTOM_DOMAIN: open(os.path.join(OUT, "CNAME"), "w").write("www.konigformation.com\n")
