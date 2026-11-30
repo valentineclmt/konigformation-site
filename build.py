@@ -239,7 +239,7 @@ def build_home(posts):
 <h1>Développez vos compétences à votre rythme, où que vous soyez, avec nos formations en ligne éligibles CPF</h1>
 <div class="btns"><a class="btn btn--lime" href="{S.RDV}">Contacter un conseiller</a><a class="btn btn--line" href="#formations">Voir les formations</a></div>
 <a class="hero__sante" href="{S.LINKS["sante"]}" rel="noopener">Découvrez aussi nos formations Santé ↗</a></div>
-{video(path,"cours-en-ligne","Apprenante suivant un cours en ligne sur son ordinateur","vid--hero")}</div>
+{video(path,"formateur","Formateur animant un atelier avec deux apprenants devant un tableau","vid--hero")}</div>
 <div class="logos">
 <a href="{L(path,S.LINKS["qualiopi_pdf"])}"><img src="{L(path,"assets/img/Logo-Qualiopi-300dpi-Avec-Marianne-1.jpg")}" alt="Qualiopi" width="110" height="40">Certifié Qualiopi</a>
 <a href="{S.LINKS["cpf_home"]}" rel="noopener"><img src="{L(path,"assets/img/Logo-officiel-cpf-1.png")}" alt="Mon Compte Formation" width="70" height="40">Éligible CPF</a>

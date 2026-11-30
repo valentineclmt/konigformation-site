@@ -118,7 +118,7 @@ a:hover .link-arrow::after,.link-arrow:hover::after{transform:translateX(3px)}
 .hb h1{font-size:clamp(1.7rem,1.05rem + 1.9vw,2.6rem);line-height:1.15;margin:0 0 2rem}
 .hb .hero__sante{display:inline-block;margin-top:1.4rem;color:var(--on-navy-mut);font-size:.92rem}
 .hb .hero__sante:hover{color:var(--lime)}
-.hb .vid{border-radius:24px;border:6px solid #fff;transform:rotate(2deg);aspect-ratio:1/1;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.hb .vid{border-radius:24px;border:6px solid #fff;transform:none;aspect-ratio:1/1;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
 @media (max-width:900px){.hb{grid-template-columns:1fr}.hb .vid{aspect-ratio:4/3;transform:none}}
 .logos{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem}
 .logos a,.logos div{background:var(--card);border-radius:18px;padding:.9rem 1.2rem;display:flex;align-items:center;gap:.8rem;text-decoration:none;font-weight:600;font-size:.88rem;color:var(--ink-2)}
@@ -473,4 +473,4 @@ a:hover .ph img,.ph:hover img{transform:scale(1.04)}
 .toc-side .btn,.aside-cta .btn{justify-content:space-between}
 .mnav .btn{padding:.42rem .42rem .42rem 1.35rem}
 .footer a.btn,.footer a.btn:hover{color:var(--c-fg)}
-.vid--hero video{object-position:78% 50%}
+.vid--hero video{object-position:50% 40%}
