@@ -65,8 +65,6 @@ def mega(path):
 def header(path):
     m = "".join(f'<a href="{L(path,f["slug"]+"/")}">{E(f["short"])}</a>' for f in FORMATIONS)
     return f'''<a class="skip" href="#main">Aller au contenu</a>
-<div class="topbar"><div class="wrap"><div><span>Organisme certifié Qualiopi</span><span class="t-hide">Formations éligibles CPF</span><span class="t-hide">100 % à distance</span></div>
-<div><a href="tel:{S.PHONE_INTL}">{S.PHONE}</a><a class="t-hide" href="mailto:{S.EMAIL}">{S.EMAIL}</a></div></div></div>
 <header class="header"><div class="wrap">{brand(path)}
 <nav class="nav" aria-label="Navigation principale">
 <button type="button" data-mega-btn aria-expanded="false">Formations</button>
@@ -118,8 +116,7 @@ def page(path, title, desc, body, *, chrome="full", jsonld=None, og_img=None, og
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A2A4E">
 <link rel="icon" href="{p}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{p}assets/fonts/Unbounded-normal-400_800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{p}assets/fonts/Onest-normal-400_700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p}assets/fonts/Geist-normal-300_800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}assets/fonts/fonts.css"><link rel="stylesheet" href="{p}assets/css/site.css?v={VER}">
 {extra_head}{ld}
 </head><body>
@@ -177,13 +174,12 @@ def avis(title="Ce que disent <em>nos apprenants</em>", intro=None, n=10):
 <div><div class="reviews__top"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><span class="label">{S.AVIS_NOTE}</span></div>{f"<p>{intro}</p>" if intro else ""}</div></div>
 <div class="reviews">{items}</div></div></section>'''
 
-def contact_band(path, title="Contactez-nous pour démarrer votre formation <em>éligible CPF</em>"):
-    return f'''<section class="section section--navy" id="contact"><div class="wrap cta">
-<div class="rv"><span class="label">Contact</span><h2 style="margin-top:1.2rem">{title}</h2></div>
-<div class="cta__side rv"><p>Besoin d’aide pour choisir votre formation ? Notre équipe vous accompagne dans le choix de la formation idéale et dans vos démarches de financement (CPF, OPCO, FAF, France Travail).</p>
-<div class="cta__contacts"><a href="tel:{S.PHONE_INTL}">{S.PHONE}</a><a href="mailto:{S.EMAIL}">{S.EMAIL}</a></div>
-<div class="btns"><a class="btn btn--light" href="{S.RDV}">Prendre rendez-vous avec un conseiller</a></div></div>
-</div></section>'''
+def contact_band(path, title="Contactez-nous pour démarrer votre formation éligible CPF"):
+    return f'''<section class="section section--flush" id="contact"><div class="wrap"><div class="cta rv">
+<span class="eyb">Contact</span><h2>{title}</h2>
+<p>Besoin d’aide pour choisir votre formation ? Notre équipe vous accompagne dans le choix de la formation idéale et dans vos démarches de financement (CPF, OPCO, FAF, France Travail).</p>
+<div class="btns btns--c"><a class="btn btn--light" href="{S.RDV}">Prendre rendez-vous</a><a class="btn btn--line" href="tel:{S.PHONE_INTL}">{S.PHONE}</a></div>
+<a class="cta__mail" href="mailto:{S.EMAIL}">{S.EMAIL}</a></div></div></section>'''
 
 def qualiopi_band(path, programme=None, programme_label="Recevez le programme complet"):
     prog = ""
@@ -218,62 +214,62 @@ def load_posts():
 # ------------------------------------------------------------------ pages
 def build_home(posts):
     path = ""
-    toc = "".join(f'<li><a href="{L(path,f["slug"]+"/")}"><span class="num">{i:02d}</span><b>{E(f["short"])}</b><small>{f["code"]}</small></a></li>'
-                  for i, f in enumerate(FORMATIONS, 1))
-    rows = "".join(f'''<a class="index__row" href="{L(path,f["slug"]+"/")}"><span class="num">{i:02d}</span>
-<span class="index__title">{E(f["short"])}<small>{E(strip(f["display_title"]))}</small></span>
-<span class="mono c-dom">{DOMAINS[f["domain"]]}</span><span class="mono c-cert">{f["code"]}</span><span class="mono c-dur">{E(dur(f))}</span><span class="index__go" aria-hidden="true">→</span></a>'''
-                   for i, f in enumerate(FORMATIONS, 1))
-    rows += f'''<a class="index__row" href="{S.RDV}"><span class="num">{len(FORMATIONS)+1:02d}</span><span class="index__title">Formation sur mesure<small>Un programme construit pour vous, en individuel ou en collectif</small></span><span class="mono c-dom">Toutes thématiques</span><span class="mono c-cert">Sur devis</span><span class="mono c-dur">À définir</span><span class="index__go" aria-hidden="true">→</span></a>'''
-    univ = [("Intelligence artificielle","formation-intelligence-artificielle/","Découvrez comment l’IA peut transformer vos projets et votre carrière : de l’IA générative à l’automatisation, en passant par le marketing de contenus."),
-            ("Pack Office","formation-pack-office-2/","Gagnez en productivité avec une maîtrise complète des outils bureautiques. Apprenez à créer des documents, analyser des données et collaborer."),
-            ("Sur mesure",None,"Nous créons un programme adapté à vos besoins, qu’il s’agisse d’une formation individuelle ou collective. Contenu, durée, objectifs : tout est ajusté pour répondre à vos attentes.")]
-    uimg = ["ia", "office", "sur-mesure"]
-    uni = "".join(f'<article>{photo(path, uimg[i], "ph--card", "(max-width: 860px) 100vw, 400px")}<span class="num">{chr(65+i)}</span><h3>{t}</h3><p>{d}</p><a class="link-arrow small" href="{L(path,u) if u else S.RDV}">{"Découvrir" if u else "Nous contacter"}</a></article>' for i,(t,u,d) in enumerate(univ))
-    figs = "".join(f'<div><b>{a}<sup>{b}</sup></b><span>{c}</span></div>' for a, b, c in S.CHIFFRES)
+    # --- bento des formations
+    spans = ["c-a", "c-b", "c-c", "c-d", "c-e", "c-f"]
+    kinds = ["img", "dark", "img", "peach", "img", "img"]
+    tiles = []
+    for k, f in enumerate(FORMATIONS):
+        kind = kinds[k] if k < len(kinds) else "img"
+        sp = spans[k] if k < len(spans) else "c-c"
+        img = ""
+        if kind == "img":
+            img = f'<img src="{L(path,"assets/photos/"+f["slug"]+("" if sp=="c-a" else "-800")+".jpg")}" alt="" loading="lazy" decoding="async">'
+        big = '<div class="t__big">IA</div>' if kind == "dark" else ""
+        tiles.append(f'''<a class="t t--{kind} {sp} rv" href="{L(path,f["slug"]+"/")}">{img}<span class="t__tag">{f["code"]} · {E(dur(f))}</span>{big}
+<div class="t__body"><h3>{E(f["short"])}</h3><p>{E(strip(f["display_title"]))}</p></div><span class="t__go" aria-hidden="true"></span></a>''')
+    tiles.append(f'''<a class="t t--blue c-g rv" href="{S.RDV}"><span class="t__tag">Sur devis</span>
+<div class="t__body"><h3>Formation sur mesure</h3><p>Un programme adapté à vos besoins, en individuel ou en collectif : contenu, durée, objectifs.</p></div><span class="t__go" aria-hidden="true"></span></a>''')
+    logos = (f'<img src="{L(path,"assets/img/Logo-Qualiopi-300dpi-Avec-Marianne-1.jpg")}" alt="Qualiopi">'
+             f'<span>Mon Compte Formation</span><img src="{L(path,"assets/img/logo-france-travail-removebg-preview.webp")}" alt="France Travail">'
+             f'<span>OPCO</span><span>France Compétences</span><img src="{L(path,"assets/img/Logo-officiel-cpf-1.png")}" alt="CPF"><span>Éditions ENI</span><span>FAF</span>')
+    quotes = "".join(f'<figure class="q"><div class="q__st" aria-label="5 étoiles">★★★★★</div><blockquote>{E(t)}</blockquote><figcaption>{E(a)}</figcaption></figure>' for a, t in S.AVIS)
+    stats = "".join(f'<div class="rv"><b>{a}<span>{b}</span></b><p>{c}</p></div>' for a, b, c in S.CHIFFRES)
     latest = "".join(post_card(path, p) for p in posts[:3])
-    flag = next(f for f in FORMATIONS if f.get("flagship"))
     body = f'''
 <section class="hero"><div class="wrap">
-<div class="hb"><div><span class="chip">★ Organisme certifié Qualiopi</span>
-<h1>Développez vos compétences à votre rythme, où que vous soyez, avec nos formations en ligne éligibles CPF</h1>
-<div class="btns"><a class="btn btn--lime" href="{S.RDV}">Contacter un conseiller</a><a class="btn btn--line" href="#formations">Voir les formations</a></div>
-<a class="hero__sante" href="{S.LINKS["sante"]}" rel="noopener">Découvrez aussi nos formations Santé ↗</a></div>
-{video(path,"formateur","Formateur animant un atelier avec deux apprenants devant un tableau","vid--hero")}</div>
-<div class="logos">
-<a href="{L(path,S.LINKS["qualiopi_pdf"])}"><img src="{L(path,"assets/img/Logo-Qualiopi-300dpi-Avec-Marianne-1.jpg")}" alt="Qualiopi" width="110" height="40">Certifié Qualiopi</a>
-<a href="{S.LINKS["cpf_home"]}" rel="noopener"><img src="{L(path,"assets/img/Logo-officiel-cpf-1.png")}" alt="Mon Compte Formation" width="70" height="40">Éligible CPF</a>
-<a href="{S.LINKS["france_travail"]}" rel="noopener"><img src="{L(path,"assets/img/logo-france-travail-removebg-preview.webp")}" alt="France Travail" width="70" height="40">France Travail</a>
-<div><img src="{L(path,"assets/img/OPCO-logo-Cib-formation-1.png")}" alt="OPCO" width="70" height="40">Finançable OPCO</div></div>
-<div class="hero__toc"><aside class="hero__aside" aria-label="Sommaire des formations"><span class="label"><span>Sommaire</span><span>{len(FORMATIONS)} formations certifiantes</span></span><ol class="toc">{toc}</ol></aside></div>
-</div></section>
+<span class="pill"><b>Qualiopi</b> Organisme certifié · formations éligibles CPF</span>
+<h1>Développez vos compétences à votre rythme, où que vous soyez, avec nos formations en ligne <span class="grad">éligibles CPF</span></h1>
+<div class="btns btns--c"><a class="btn" href="{S.RDV}">Contacter un conseiller</a><a class="btn btn--ghost btn--dl" href="#formations">Voir les formations</a></div>
+<a class="hero__sante" href="{S.LINKS["sante"]}" rel="noopener">Découvrez aussi nos formations Santé ↗</a>
+<div class="stage">{video(path,"formateur","Formateur animant un atelier avec deux apprenants devant un tableau","vid--hero")}
+<div class="float f1"><img src="{L(path,"assets/img/Logo-Qualiopi-300dpi-Avec-Marianne-1.jpg")}" alt="" width="80" height="40"><div><b>Certifié</b><small>Qualiopi</small></div></div>
+<div class="float f2"><div><b>100 %</b><small>de satisfaction</small></div></div>
+<div class="float f3"><div><b>25 ans</b><small>d’expérience en formation</small></div></div></div>
+</div>
+<div class="mq" aria-hidden="true"><div>{logos}{logos}</div></div>
+</section>
 <section class="section" id="formations"><div class="wrap">
-<div class="shead rv"><div><span class="label">Nos formations</span><h2>Un parcours <em>adapté</em> à vos besoins</h2></div>
-<p>Découvrez nos formations 100 % en ligne, conçues pour s’adapter à votre rythme. Que vous souhaitiez maîtriser de nouvelles technologies ou améliorer vos performances professionnelles, nos programmes certifiés et éligibles au CPF vous accompagnent à chaque étape pour transformer vos ambitions en réalité.</p></div>
-<div class="univers rv">{uni}</div>
-<div style="height:clamp(48px,6vw,88px)"></div>
-<div class="index rv" role="list">
-<div class="index__row index__head" aria-hidden="true"><span>N°</span><span>Formation</span><span>Univers</span><span>Certification</span><span>Durée</span><span></span></div>
-{rows}</div>
-<div class="btns" style="margin-top:2.4rem"><a class="btn" href="{S.RDV}">Contacter un conseiller</a></div>
+<div class="shead rv"><div><span class="eyb">Nos formations</span><h2>Un parcours adapté à vos besoins</h2></div>
+<p>Des formations 100 % en ligne, certifiantes et éligibles au CPF, avec un formateur dédié. Finançables CPF, OPCO, FAF ou France Travail.</p></div>
+<div class="bento">{"".join(tiles)}</div>
+<div class="btns" style="margin-top:28px"><a class="btn btn--ghost" href="{L(path,"programmes/")}">Voir tous les programmes</a><a class="btn btn--ghost" href="{L(path,"formation-intelligence-artificielle/")}">Univers IA</a><a class="btn btn--ghost" href="{L(path,"formation-pack-office-2/")}">Univers Pack Office</a></div>
 </div></section>
-<section class="section section--navy"><div class="wrap">
-<div class="shead rv"><div><span class="label">Chiffres clés</span><h2>Des résultats <em>qui parlent</em></h2></div>
-<p>Choisir notre formation, c’est opter pour l’excellence et la réussite. Découvrez en quelques chiffres clés pourquoi nos apprenants nous font confiance.</p></div>
-<div class="figures rv">{figs}</div>
-<div class="figures2 rv"><p><b>100 %</b>de nos modules sont accessibles 24/7, pour apprendre à votre rythme, où que vous soyez.</p><p><b>95 %</b>des apprenants recommandent nos formations pour leur qualité et leur pertinence.</p></div>
+<section class="section section--flush"><div class="wrap">
+<div class="stats">{stats}</div>
+<div class="stats2"><p class="rv"><b>100 %</b> de nos modules sont accessibles 24/7, pour apprendre à votre rythme, où que vous soyez.</p><p class="rv"><b>95 %</b> des apprenants recommandent nos formations pour leur qualité et leur pertinence.</p></div>
 </div></section>
 <section class="section"><div class="wrap split">
-<div class="rv"><span class="label">Le centre</span><h2 style="margin-top:1.2rem">Un centre de formation dédié à <em>votre réussite</em></h2>
-<p class="lead">Notre centre vous accompagne à chaque étape de votre parcours. Avec des programmes certifiés Qualiopi et éligibles au CPF, nous proposons des solutions flexibles, accessibles 24/7, et adaptées à vos besoins.</p></div>
-<div class="rv">{video(path,"visio","Formation suivie à distance en visioconférence","vid--side")}<p class="pull" style="margin-top:2rem">Que vous souhaitiez développer vos compétences, évoluer professionnellement ou vous reconvertir, nous sommes là pour transformer vos ambitions en réussite.</p>
-<div style="margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid var(--rule)"><span class="label label--brass">Notre formation phare</span>
-<h3 style="font-size:1.7rem;margin:.6rem 0 .6rem">{flag["display_title"]}</h3><p class="muted">{flag["code"]} · {E(flag["facts"][0][1])}</p><a class="link-arrow" href="{L(path,flag["slug"]+"/")}">Découvrir la formation</a></div></div>
+<div class="rv"><span class="eyb">Le centre</span><h2>Un centre de formation dédié à votre réussite</h2>
+<p class="lead">Notre centre vous accompagne à chaque étape de votre parcours. Avec des programmes certifiés Qualiopi et éligibles au CPF, nous proposons des solutions flexibles, accessibles 24/7, et adaptées à vos besoins.</p>
+<p class="muted">Que vous souhaitiez développer vos compétences, évoluer professionnellement ou vous reconvertir, nous sommes là pour transformer vos ambitions en réussite.</p>
+<div class="btns" style="margin-top:1.4rem"><a class="btn" href="{L(path,"formation-ia-automatisation/")}">Notre formation phare</a></div></div>
+<div class="rv">{video(path,"visio","Formation suivie à distance en visioconférence","vid--side")}</div>
 </div></section>
 {financement(path)}
-{avis()}
-<section class="section section--card"><div class="wrap">
-<div class="shead rv"><div><span class="label">Le blog</span><h2>Apprendre, <em>chaque semaine</em></h2></div><p>IA, marketing digital, Pack Office : des articles concrets pour progresser entre deux formations. <a class="link-arrow" href="{L(path,"blog/")}">Tous les articles</a></p></div>
+<section class="section"><div class="wrap"><div class="shead rv"><div><span class="eyb">Avis Google · ★★★★★</span><h2>Ce que disent nos apprenants</h2></div><p>{S.AVIS_NOTE}.</p></div></div>
+<div class="qmq"><div>{quotes}{quotes}</div></div></section>
+<section class="section section--flush"><div class="wrap">
+<div class="shead rv"><div><span class="eyb">Le blog</span><h2>Apprendre, chaque semaine</h2></div><p>IA, marketing digital, Pack Office : des articles concrets pour progresser. <a class="link-arrow" href="{L(path,"blog/")}">Tous les articles</a></p></div>
 <div class="posts">{latest}</div></div></section>
 {contact_band(path)}'''
     ld = [{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Konig Formation","legalName":"SARL Konig","url":S.SITE_URL+"/",
