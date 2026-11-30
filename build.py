@@ -83,6 +83,9 @@ def header(path):
 def footer(path):
     fl = "".join(f'<li><a href="{L(path,f["slug"]+"/")}">{E(f["menu"])}</a></li>' for f in FORMATIONS)
     return f'''<footer class="footer"><div class="wrap">
+<div class="footer__call"><div><span class="footer__call-k">Une question sur une formation ou son financement ?</span>
+<a class="footer__tel" href="tel:{S.PHONE_INTL}">{S.PHONE}</a><span class="footer__call-s">Ou par e-mail : <a href="mailto:{S.EMAIL}">{S.EMAIL}</a></span></div>
+<div class="btns"><a class="btn btn--lime" href="tel:{S.PHONE_INTL}">Appeler maintenant</a><a class="btn btn--line" href="{S.RDV}">Prendre rendez-vous</a></div></div>
 <div class="footer__top">
 <div>{brand(path, "light")}<p style="margin-top:1.4rem;max-width:34ch">Organisme de formation certifié Qualiopi. Formations certifiantes en intelligence artificielle et Pack Office, 100 % à distance.</p>
 <a class="fn" href="{S.LINKS["francenum"]}" rel="noopener"><img src="{L(path,"assets/img/logo-Activateur.jpg")}" alt="Activateur France Num" width="120" height="44" loading="lazy"></a></div>

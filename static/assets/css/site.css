@@ -441,3 +441,35 @@ a:hover .ph img,.ph:hover img{transform:scale(1.04)}
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
 @media (max-width:560px){.figures{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.figures div{padding:1.1rem}.figures b{font-size:1.9rem}}
+
+/* ===== Pied de page : téléphone en grand ===== */
+.footer__call{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;background:rgba(255,255,255,.06);border-radius:var(--r-l);padding:clamp(24px,4vw,44px);margin-bottom:clamp(40px,5vw,64px)}
+.footer__call-k{display:block;color:rgba(255,255,255,.75);font-size:1rem;margin-bottom:.4rem}
+.footer .footer__tel{display:block;font:700 clamp(2rem,1.4rem + 2.6vw,3.4rem)/1.05 var(--disp);color:var(--lime);letter-spacing:-.02em}
+.footer .footer__tel:hover{color:#fff}
+.footer__call-s{display:block;margin-top:.6rem;font-size:.92rem}
+.footer__call-s a{text-decoration:underline;text-underline-offset:.2em}
+
+/* ===== Boutons v2 : pastille ronde + icône ===== */
+.btn{--c-bg:var(--ink);--c-fg:#fff;--c-dot:var(--lime);--c-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101828' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  gap:.9rem;padding:.42rem .42rem .42rem 1.35rem;background:var(--c-bg);color:var(--c-fg);font:600 .98rem/1 var(--sans);letter-spacing:.005em;box-shadow:none;transform:none;min-height:3.2rem}
+.btn::after{content:"";flex:none;width:2.35rem;height:2.35rem;border-radius:50%;background:var(--c-dot) var(--c-ico) center/1.05rem no-repeat;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.btn:hover{background:var(--c-bg);color:var(--c-fg);transform:none;box-shadow:0 10px 24px -12px rgba(16,24,40,.55)}
+.btn:hover::after{transform:translateX(3px) rotate(-45deg)}
+.btn--ghost{--c-bg:rgba(16,24,40,.06);--c-fg:var(--ink);--c-dot:#fff;box-shadow:none}
+.btn--ghost:hover{--c-bg:rgba(16,24,40,.1);box-shadow:none}
+.btn--lime,.btn--light{--c-bg:var(--lime);--c-fg:var(--ink);--c-dot:var(--ink);--c-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+.btn--line{--c-bg:rgba(255,255,255,.12);--c-fg:#fff;--c-dot:#fff;box-shadow:none;backdrop-filter:blur(6px)}
+.btn--line:hover{--c-bg:rgba(255,255,255,.2);box-shadow:none}
+.btn--ext::after{transform:rotate(-45deg)}
+.btn--ext:hover::after{transform:rotate(-45deg) translateX(3px)}
+.btn--dl::after{transform:rotate(90deg)}
+.btn--dl:hover::after{transform:rotate(90deg) translateX(3px)}
+/* boutons sur fond pêche (bandeau contact) */
+.section--navy>.wrap.cta .btn--light{--c-bg:var(--ink);--c-fg:#fff;--c-dot:var(--lime);--c-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101828' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+.section--navy>.wrap.cta .btn--light:hover{background:var(--ink)}
+.nav>a.btn{padding:.38rem .38rem .38rem 1.2rem;min-height:2.9rem}
+.nav>a.btn::after{width:2.1rem;height:2.1rem}
+.toc-side .btn,.aside-cta .btn{justify-content:space-between}
+.mnav .btn{padding:.42rem .42rem .42rem 1.35rem}
+.footer a.btn,.footer a.btn:hover{color:var(--c-fg)}
