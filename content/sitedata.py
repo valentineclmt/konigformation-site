@@ -15,7 +15,7 @@ GTM_ID = "GTM-KHWRG8FH"
 FORM_ENDPOINT = ""
 
 LINKS = {
-    "qualiopi_pdf": "assets/docs/d14dff_8df2676bdb914abbaa383f1eb28108ae1.pdf",
+    "qualiopi_pdf": "assets/docs/certificat-qualiopi-konig-formation.pdf",
     "qualiopi_drive": "https://drive.google.com/file/d/1eFTo2mwWQ5cwcjzHyH2Gs2IHD7De3HP5/view?usp=sharing",
     "reclamation": "https://drive.google.com/file/d/1WOkaBjo7eX14-D1mam8hrXYx8KQ2bFs5/view?usp=drive_link",
     "cgv": "assets/docs/CGV-Konig-formation.pdf",
@@ -26,6 +26,8 @@ LINKS = {
     "instagram": "https://www.instagram.com/konigformation/",
     "facebook": "https://www.facebook.com/p/Konig-formation-100067011892505/",
 }
+
+QUALIOPI = {"num": "CAP0865", "org": "CAPCERT", "date": "22 avril 2025", "fin": "20 juillet 2028", "nda": "11922488192", "cat": "Actions de formation"}
 
 QUALIOPI_TEXT = ("« Certifié conformément aux exigences du Référentiel National de Certification Qualité "
                  "des organismes mentionnés à l’article L.6351-1 du Code du travail. La certification qualité "

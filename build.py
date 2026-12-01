@@ -189,8 +189,21 @@ def qualiopi_band(path, programme=None, programme_label="Recevez le programme co
         prog = f'<a class="btn {"btn--ext" if ext else "btn--dl"}" href="{href}" {"rel=noopener" if ext else ""}>{programme_label}</a>'
     return f'''<section class="section--tight"><div class="wrap"><div class="docband">
 <a href="{L(path,S.LINKS["qualiopi_pdf"])}"><img src="{L(path,"assets/img/Logo-Qualiopi-300dpi-Avec-Marianne-1.jpg")}" alt="Certifié Qualiopi" width="180" height="72" loading="lazy"></a>
-<p>{S.QUALIOPI_TEXT} <a class="link" href="{S.LINKS["qualiopi_drive"]}" rel="noopener">Télécharger le certificat</a></p>
+<p>{S.QUALIOPI_TEXT} <a class="link" href="{L(path,S.LINKS["qualiopi_pdf"])}">Télécharger le certificat (PDF)</a></p>
 <div class="btns">{prog}</div></div></div></section>'''
+
+def qualiopi_cert(path):
+    q = S.QUALIOPI; pdf = L(path, S.LINKS["qualiopi_pdf"])
+    facts = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in [
+        ("Certificat n°", q["num"]), ("Organisme certificateur", q["org"]), ("Catégorie", q["cat"]),
+        ("Valable jusqu’au", q["fin"]), ("Déclaration d’activité", q["nda"])])
+    return f'''<section class="section" id="qualiopi"><div class="wrap qcert">
+<a class="qcert__doc rv" href="{pdf}" aria-label="Ouvrir le certificat Qualiopi (PDF)"><img src="{L(path,"assets/img/certificat-qualiopi-500.jpg")}" srcset="{L(path,"assets/img/certificat-qualiopi-500.jpg")} 500w, {L(path,"assets/img/certificat-qualiopi.jpg")} 900w" sizes="(max-width: 900px) 80vw, 420px" alt="Certificat Qualiopi n° {q["num"]} délivré par {q["org"]} à Konig, valable jusqu’au {q["fin"]}" width="500" height="708" loading="lazy"></a>
+<div class="rv"><span class="eyb">Certification qualité</span><h2>Organisme certifié <span class="grad">Qualiopi</span></h2>
+<p class="lead">Nos actions de formation ont été auditées et jugées conformes au Référentiel National Qualité. C’est cette certification qui permet le financement de votre formation par le CPF, les OPCO ou France Travail.</p>
+<dl class="qcert__facts">{facts}</dl>
+<div class="btns"><a class="btn" href="{pdf}">Voir le certificat (PDF)</a><img class="qcert__logo" src="{L(path,"assets/img/Logo-Qualiopi-300dpi-Avec-Marianne-1.jpg")}" alt="Qualiopi — processus certifié, République française" width="150" height="58" loading="lazy"></div></div>
+</div></section>'''
 
 def post_card(path, p, cls="post-card"):
     return (f'<a class="{cls}" href="{L(path,p["slug"]+"/")}"><div class="post-card__img"><img src="{L(path,p["cover"])}" alt="" width="1200" height="630" loading="lazy"></div>'
@@ -265,6 +278,7 @@ def build_home(posts):
 <div class="btns" style="margin-top:1.4rem"><a class="btn" href="{L(path,"formation-ia-automatisation/")}">Notre formation phare</a></div></div>
 <div class="rv">{video(path,"visio","Formation suivie à distance en visioconférence","vid--side")}</div>
 </div></section>
+{qualiopi_cert(path)}
 {financement(path)}
 <section class="section"><div class="wrap"><div class="shead rv"><div><span class="eyb">Avis Google · ★★★★★</span><h2>Ce que disent nos apprenants</h2></div><p>{S.AVIS_NOTE}.</p></div></div>
 <div class="qmq"><div>{quotes}{quotes}</div></div></section>
