@@ -17,7 +17,7 @@ FBY = {f["slug"]: f for f in FORMATIONS}
 PAGES = []  # (path, lastmod) pour le sitemap
 TODAY = datetime.date.today().isoformat()
 # Passer à True le jour de la bascule DNS (ajoute le fichier CNAME pour GitHub Pages)
-CUSTOM_DOMAIN = False
+CUSTOM_DOMAIN = True
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
 
 def fdate(iso):
