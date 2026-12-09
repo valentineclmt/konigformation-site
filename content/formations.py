@@ -345,7 +345,7 @@ dict(
             ("ul",["Améliorer votre organisation et votre efficacité au quotidien","Faciliter la communication et la collaboration au sein d’une équipe","Gérer et partager des documents de manière sécurisée","Organiser et suivre les tâches et les projets","Travailler efficacement à distance et depuis différents supports"]),
             "Ces compétences sont particulièrement utiles dans les fonctions administratives, commerciales, de gestion, de coordination ou de gestion de projet. En parallèle, cette formation constitue un levier d’évolution professionnelle pour :",
             ("ul",["Gagner en autonomie et en productivité dans votre poste actuel","Développer des compétences numériques recherchées","Faciliter une évolution ou une mobilité professionnelle","Renforcer votre employabilité et valoriser votre maîtrise des outils collaboratifs"])],
- programme=PROG_OFFICE,
+ programme="assets/docs/programme-formation-microsoft-365.pdf",
 ),
 ]
 
