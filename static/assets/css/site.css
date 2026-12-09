@@ -471,3 +471,4 @@ a:hover .ph img,.ph:hover img{transform:scale(1.04)}
 .qcert .btns{align-items:center}
 .qcert__logo{height:52px;width:auto;border-radius:8px}
 @media (max-width:860px){.qcert{grid-template-columns:minmax(0,1fr)}.qcert__doc{max-width:320px}}
+.c-w{grid-column:1/-1}

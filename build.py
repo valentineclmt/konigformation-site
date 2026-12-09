@@ -27,7 +27,7 @@ def fdate(iso):
 def strip(s): return re.sub(r"<[^>]+>", "", s)
 
 def dur(f):
-    return re.split(r" — | selon| en synchrone", f["facts"][0][1])[0]
+    return re.split(r" — | selon| en synchrone| en cours", f["facts"][0][1])[0]
 
 # ------------------------------------------------------------------ gabarit
 def pre(path): return "../" * path.count("/")
@@ -240,7 +240,7 @@ def build_home(posts):
         big = '<div class="t__big">IA</div>' if kind == "dark" else ""
         tiles.append(f'''<a class="t t--{kind} {sp} rv" href="{L(path,f["slug"]+"/")}">{img}<span class="t__tag">{f["code"]} · {E(dur(f))}</span>{big}
 <div class="t__body"><h3>{E(f["short"])}</h3><p>{E(strip(f["display_title"]))}</p></div><span class="t__go" aria-hidden="true"></span></a>''')
-    tiles.append(f'''<a class="t t--blue c-g rv" href="{L(path,"rendez-vous/")}"><span class="t__tag">Sur devis</span>
+    tiles.append(f'''<a class="t t--blue {"c-g" if len(FORMATIONS) % 3 == 0 else "c-w"} rv" href="{L(path,"rendez-vous/")}"><span class="t__tag">Sur devis</span>
 <div class="t__body"><h3>Formation sur mesure</h3><p>Un programme adapté à vos besoins, en individuel ou en collectif : contenu, durée, objectifs.</p></div><span class="t__go" aria-hidden="true"></span></a>''')
     logos = (f'<img src="{L(path,"assets/img/Logo-Qualiopi-300dpi-Avec-Marianne-1.jpg")}" alt="Qualiopi">'
              f'<span>Mon Compte Formation</span><img src="{L(path,"assets/img/logo-france-travail-removebg-preview.webp")}" alt="France Travail">'
@@ -442,7 +442,7 @@ def build_programmes():
 <p class="lead">Le contenu de chaque formation, module par module. Chaque programme est téléchargeable et détaillé sur la fiche de la formation : objectifs, prérequis, modalités d’évaluation et certification.</p></div></section>
 <section class="section" style="padding-top:0"><div class="wrap progs">{"".join(items)}</div></section>
 {contact_band(path, "Une question sur un <em>programme</em> ?")}'''
-    page(path, "Programmes de formation | Konig Formation", "Programmes détaillés des formations certifiantes Konig Formation : IA générative, IA et automatisation, IA et marketing de contenus, Word, Excel, Microsoft 365.", body)
+    page(path, "Programmes de formation | Konig Formation", "Programmes détaillés des formations certifiantes Konig Formation : IA générative, IA et automatisation, IA et marketing de contenus, Excel, Microsoft 365.", body)
 
 def build_landing():
     path = "intelligence-artificielle-konig-formation/"
@@ -564,6 +564,7 @@ def main():
     build_programmes(); build_landing(); build_legal(); build_rdv()
     redirect("formations-en-ligne-certifiees-cpf/", "")
     redirect("formation-marketing-digital-en-ligne/", "")
+    redirect("formation-pack-office/", "formation-pack-office-2/")
     if CUSTOM_DOMAIN: open(os.path.join(OUT, "CNAME"), "w").write("www.konigformation.com\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {S.SITE_URL}/sitemap.xml\n")
